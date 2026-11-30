@@ -1,8 +1,21 @@
 import json
+from pathlib import Path
 
 from library import Book, Library
 
 #Добавить проверку на существование json файла и если его нет то создать!
+def json_file_check():
+    
+    file_path = Path("storage.json")
+    
+    json_skeleton = {
+        "test": 1
+    }
+    
+    if not file_path.is_file():
+        with open("storage.json", 'w', encoding='utf-8') as file:
+            json.dump(json_skeleton, file, ensure_ascii=False, indent=4)
+
 
 def save(data):
     with open("storage.json", 'w', encoding='utf-8') as file:
@@ -37,6 +50,8 @@ def main_menu():
 
 
 def main():
+    
+    json_file_check()
 
     data = load_data()
     
