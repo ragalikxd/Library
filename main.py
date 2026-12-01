@@ -52,15 +52,14 @@ def main():
     
     initialize_storage()
 
-    data = load_data()
-    
+    library = load_data()
     
     while True:
         main_menu()
         user_selection = input("\nВыберете пункт меню: ")
         
         if user_selection == '1':
-            create_a_book()
+            create_a_book(library)
         
         elif user_selection == '0':
             break
