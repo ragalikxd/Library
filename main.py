@@ -3,7 +3,7 @@ from pathlib import Path
 
 from library import Book, Library
 
-#Добавить проверку на существование json файла и если его нет то создать!
+
 def initialize_storage():
     
     file_path = Path("storage.json")
@@ -11,7 +11,8 @@ def initialize_storage():
     if not file_path.is_file():
         
         json_skeleton = {
-            "test": 1
+            "library_name": "name",
+            "books": []
             }
         
         with open(file_path, 'w', encoding='utf-8') as file:
@@ -28,9 +29,6 @@ def load_data():
         data = json.load(file)
     return Library.from_dict(data)
 
-
-#Прописать функциб создания библиотеки и книги
-#создать библиотеку функция 
 
 def create_a_book():
     name = input('Введите название книги: ')

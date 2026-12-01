@@ -15,7 +15,6 @@ class Book:
         return self.read_yet
     
     
-#преобразование объектов в словарь и обратно
     def to_dict(self):
         return {
             "name": self.name,
@@ -48,19 +47,18 @@ class Library():
     def mark_read(self, book):
         book.read()
         
-#преобразование объектов в словарь и обратно
 
     def to_dict(self):
         return {
             "library_name": self.library_name,
             "books": [book.to_dict() for book in self.books],
         }
-#разобраться с добавлением книг в библиотеку, а так же с сохранением данных (claude)
+
 
     @classmethod
     def from_dict(cls, data):
         library = cls(data["library_name"])
-        for item in data:
+        for item in data["books"]:
             library.add_book(Book.from_dict(item))
         return library
         
