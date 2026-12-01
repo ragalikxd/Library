@@ -9,11 +9,10 @@ def initialize_storage():
     file_path = Path("storage.json")
       
     if not file_path.is_file():
+        users_library_name = input("Введите название библиотеки: ")
+        library = Library(users_library_name)
         
-        json_skeleton = {
-            "library_name": "name",
-            "books": []
-            }
+        json_skeleton = library.to_dict()
         
         with open(file_path, 'w', encoding='utf-8') as file:
             json.dump(json_skeleton, file, ensure_ascii=False, indent=4)
