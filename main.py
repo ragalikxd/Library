@@ -18,9 +18,9 @@ def initialize_storage():
             json.dump(json_skeleton, file, ensure_ascii=False, indent=4)
 
 
-def save(data):
+def save(library):
     with open("storage.json", 'w', encoding='utf-8') as file:
-        json.dump(Library.to_dict(), file, indent=4, ensure_ascii=False)
+        json.dump(library.to_dict(), file, indent=4, ensure_ascii=False)
 
 
 def load_data():
@@ -29,12 +29,13 @@ def load_data():
     return Library.from_dict(data)
 
 
-def create_a_book():
+def create_a_book(library):
     name = input('Введите название книги: ')
     author = input('Введите автора книги: ')
     year = int(input('Введите год написания книги: '))
     book = Book(name, author, year)
-    save(book)
+    library.add_book(book)
+    save(library)
 
 
 def main_menu():
