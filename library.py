@@ -44,8 +44,7 @@ class Library():
         self.books.append(book)
         
     def show_list(self):
-        for number, book in enumerate(self.books):
-            print(f'\nbook № {number+1}\n{book}')
+        return self.books
     
     def mark_read(self, book):
         book.read()

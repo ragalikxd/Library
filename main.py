@@ -62,8 +62,12 @@ def main():
             create_a_book(library)
             
         elif user_selection == '2':
-            print(f'\nКниги библиотеки {library}:')
-            library.show_list()
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                print(f'\nКниги библиотеки {library}:')
+                for number, book in enumerate(library.show_list()):
+                    print(f'\nbook № {number+1}\n{book}')
         
         elif user_selection == '0':
             break
