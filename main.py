@@ -41,7 +41,7 @@ def create_a_book(library):
 def main_menu():
     print('\n==== LIBRARY ====\n')
     print('1. Добвить книгу')
-    print('2. Показать Книгу')
+    print('2. Показать список книг')
     print('3. Найти книгу')
     print('4. Отметить книгу прочитанной')
     print('5. Удалить книгу')
@@ -60,6 +60,10 @@ def main():
         
         if user_selection == '1':
             create_a_book(library)
+            
+        elif user_selection == '2':
+            print(f'\nКниги библиотеки {library}:')
+            library.show_list()
         
         elif user_selection == '0':
             break

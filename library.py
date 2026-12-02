@@ -36,13 +36,16 @@ class Library():
     def __init__(self, library_name):
         self.library_name = library_name
         self.books = []
+        
+    def __str__(self):
+        return self.library_name
     
     def add_book(self, book):
         self.books.append(book)
         
     def show_list(self):
         for number, book in enumerate(self.books):
-            return f'\nbook № {number+1}\n{book}'
+            print(f'\nbook № {number+1}\n{book}')
     
     def mark_read(self, book):
         book.read()
