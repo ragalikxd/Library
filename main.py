@@ -38,6 +38,10 @@ def create_a_book(library):
     save(library)
 
 
+def search_book(users_title):
+    pass
+
+
 def main_menu():
     print('\n==== LIBRARY ====\n')
     print('1. Добвить книгу')
