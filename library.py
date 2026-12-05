@@ -46,6 +46,13 @@ class Library():
     def show_list(self):
         return self.books
     
+    def search_book(self, users_title):
+        result = []
+        for book in self.show_list():
+            if users_title.lower() in book.name.lower():
+                result.append(book)
+        return result
+    
     def mark_read(self, book):
         book.read()
         
