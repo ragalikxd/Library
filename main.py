@@ -74,9 +74,10 @@ def main():
                 print("\nВ библиотеке пока нет книг")
             else:
                 users_title = input("\nВведите название книги: ")
-                if not library.search_book(users_title):
+                books_list = library.search_book(users_title)
+                if not books_list:
                     print(f'\nНе найдено книг по запросу - ({users_title})')
-                for book in library.search_book(users_title):
+                for book in books_list:
                     print(f'\n{book}')
         
         elif user_selection == '0':
