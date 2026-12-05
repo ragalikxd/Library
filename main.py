@@ -38,8 +38,12 @@ def create_a_book(library):
     save(library)
 
 
-def search_book(users_title):
-    pass
+def search_book(users_title, library):
+    result = []
+    for book in library.show_list():
+        if users_title in book.name:
+            result.append(book)
+    return result
 
 
 def main_menu():
@@ -72,6 +76,16 @@ def main():
                 print(f'\nКниги библиотеки {library}:')
                 for number, book in enumerate(library.show_list()):
                     print(f'\nbook № {number+1}\n{book}')
+                    
+        elif user_selection == '3':
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                users_title = input("\nВведите название книги: ")
+                if not search_book(users_title, library):
+                    print(f'\nНе найдено книг по запросу - ({users_title})')
+                for book in search_book(users_title, library):
+                    print(f'\n{book}')
         
         elif user_selection == '0':
             break
