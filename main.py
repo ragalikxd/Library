@@ -1,6 +1,6 @@
 import json
-from pathlib import Path
 
+from pathlib import Path
 from library import Book, Library
 
 
@@ -41,7 +41,7 @@ def create_a_book(library):
 def search_book(users_title, library):
     result = []
     for book in library.show_list():
-        if users_title in book.name:
+        if users_title.lower() in book.name.lower():
             result.append(book)
     return result
 
