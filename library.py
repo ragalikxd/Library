@@ -48,8 +48,9 @@ class Library():
     
     def search_book(self, users_title):
         result = []
+        lower_users_title = users_title.lower()
         for book in self.show_list():
-            if users_title.lower() in book.name.lower():
+            if lower_users_title in book.name.lower():
                 result.append(book)
         return result
     
