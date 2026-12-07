@@ -44,8 +44,12 @@ def mark_read_book(library):
     
     users_num = int(input("Введите номер книги, которую хотите отметить как прочитанную: "))
     
-    library.mark_read(library.show_list()[users_num - 1])
-    save(library)
+    if 1 <= users_num < len(library.show_list()):
+        library.mark_read(library.show_list()[users_num - 1])
+        save(library)
+        print("\nкнига успешно отмечана как прочитанная")
+    else:
+        print("\nВведено не корректное число")
 
 
 def main_menu():
@@ -91,8 +95,11 @@ def main():
                     print(f'\n{book}')
         
         elif user_selection == '4':
-            mark_read_book(library)
-        
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                mark_read_book(library)
+
         elif user_selection == '0':
             break
         
