@@ -44,10 +44,8 @@ def mark_read_book(library):
     
     users_num = int(input("Введите номер книги, которую хотите отметить как прочитанную: "))
     
-    for index, book in enumerate(library.show_list()):
-        if users_num == index + 1:
-            library.mark_read(book)
-            save(library)
+    library.mark_read(library.show_list()[users_num - 1])
+    save(library)
 
 
 def main_menu():
