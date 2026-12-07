@@ -36,6 +36,18 @@ def create_a_book(library):
     book = Book(name, author, year)
     library.add_book(book)
     save(library)
+    
+
+def mark_read_book(library):
+    for index, book in enumerate(library.show_list()):
+        print(f'\nBook №{index + 1}\n{book}')
+    
+    users_num = input("Введите номер книги, которую хотите отметить как прочитанную: ")
+    
+    for index, book in enumerate(library.show_list()):
+        if users_num == index + 1:
+            library.mark_read(book)
+            save(library)
 
 
 def main_menu():
@@ -79,6 +91,9 @@ def main():
                     print(f'\nНе найдено книг по запросу - ({users_title})')
                 for book in books_list:
                     print(f'\n{book}')
+        
+        elif user_selection == '4':
+            mark_read_book(library)
         
         elif user_selection == '0':
             break
