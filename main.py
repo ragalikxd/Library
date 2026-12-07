@@ -42,7 +42,7 @@ def mark_read_book(library):
     for index, book in enumerate(library.show_list()):
         print(f'\nBook №{index + 1}\n{book}')
     
-    users_num = input("Введите номер книги, которую хотите отметить как прочитанную: ")
+    users_num = int(input("Введите номер книги, которую хотите отметить как прочитанную: "))
     
     for index, book in enumerate(library.show_list()):
         if users_num == index + 1:
