@@ -38,9 +38,9 @@ def create_a_book(library):
     save(library)
     
 
-def mark_read_book(library, users_num):
-    if 1 <= users_num <= len(library.show_list()):
-        library.mark_read(library.show_list()[users_num - 1])
+def mark_read_book(library, books_list, users_num):
+    if 1 <= users_num <= len(books_list):
+        library.mark_read(books_list[users_num - 1])
         save(library)
         print("\nКнига успешно отмечана как прочитанная!")
     else:
@@ -93,7 +93,9 @@ def main():
             if not library.books:
                 print("\nВ библиотеке пока нет книг")
             else:
-                for index, book in enumerate(library.show_list()):
+                books_list = library.show_list()
+                
+                for index, book in enumerate(books_list):
                     print(f'\nBook №{index + 1}\n{book}')
                 
                 try:
@@ -102,7 +104,7 @@ def main():
                     print("\nПожалуйста введите число")
                     continue
                     
-                mark_read_book(library, users_num)
+                mark_read_book(library, books_list, users_num)
 
         elif user_selection == '0':
             break
