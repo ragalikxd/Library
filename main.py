@@ -38,16 +38,11 @@ def create_a_book(library):
     save(library)
     
 
-def mark_read_book(library):
-    for index, book in enumerate(library.show_list()):
-        print(f'\nBook №{index + 1}\n{book}')
-    
-    users_num = int(input("Введите номер книги, которую хотите отметить как прочитанную: "))
-    
-    if 1 <= users_num < len(library.show_list()):
+def mark_read_book(library, users_num):
+    if 1 <= users_num <= len(library.show_list()):
         library.mark_read(library.show_list()[users_num - 1])
         save(library)
-        print("\nкнига успешно отмечана как прочитанная")
+        print("\nКнига успешно отмечана как прочитанная!")
     else:
         print("\nВведено не корректное число")
 
@@ -98,7 +93,16 @@ def main():
             if not library.books:
                 print("\nВ библиотеке пока нет книг")
             else:
-                mark_read_book(library)
+                for index, book in enumerate(library.show_list()):
+                    print(f'\nBook №{index + 1}\n{book}')
+                
+                try:
+                    users_num = int(input("Введите номер книги, которую хотите отметить как прочитанную: "))
+                except ValueError:
+                    print("\nПожалуйста введите число")
+                    continue
+                    
+                mark_read_book(library, users_num)
 
         elif user_selection == '0':
             break
