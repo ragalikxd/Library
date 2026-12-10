@@ -40,9 +40,12 @@ def create_a_book(library):
 
 def mark_read_book(library, books_list, users_num):
     if 1 <= users_num <= len(books_list):
-        library.mark_read(books_list[users_num - 1])
-        save(library)
-        print("\nКнига успешно отмечана как прочитанная!")
+        if books_list[users_num - 1].read_yet:
+            print("\nКнига уже отмечена как прочитанная")
+        else:
+            library.mark_read(books_list[users_num - 1])
+            save(library)
+            print("\nКнига успешно отмечана как прочитанная!")
     else:
         print("\nВведено не корректное число")
 
