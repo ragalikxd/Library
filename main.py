@@ -48,6 +48,15 @@ def mark_read_book(library, books_list, users_num):
             print("\nКнига успешно отмечана как прочитанная!")
     else:
         print("\nВведено не корректное число")
+        
+
+def delete_book(library, books_list, users_num):
+    if 1 <= users_num <= len(books_list):
+        library.delete_book(books_list[users_num - 1])
+        save(library)
+        print("\nКнига успешно удалена!")
+    else:
+        print("\nВведено не корректное число")
 
 
 def main_menu():
@@ -108,6 +117,23 @@ def main():
                     continue
                     
                 mark_read_book(library, books_list, users_num)
+        
+        elif user_selection == "5":
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                books_list = library.show_list()
+                            
+                for index, book in enumerate(books_list):
+                    print(f'\nBook №{index + 1}\n{book}')
+                            
+                try:
+                    users_num = int(input("Введите номер книги, которую хотите удалить: "))
+                except ValueError:
+                    print("\nПожалуйста введите число")
+                    continue
+                
+                delete_book(library, books_list, users_num)       
 
         elif user_selection == '0':
             break

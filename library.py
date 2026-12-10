@@ -57,6 +57,10 @@ class Library():
     def mark_read(self, book):
         book.read()
         
+    def delete_book(self, book):
+        self.show_list().remove(book)
+            
+                
 
     def to_dict(self):
         return {
