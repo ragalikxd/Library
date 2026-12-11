@@ -59,13 +59,10 @@ def delete_book(library, books_list, users_num):
         print("\nВведено не корректное число")
         
 def show_time(library):
-    if not library.books:
-        print("\nВ библиотеке пока нет книг")
-    else:
-        books_list = library.show_list()
+    books_list = library.show_list()
                     
-        for index, book in enumerate(books_list):
-            print(f'\nBook №{index + 1}\n{book}')
+    for index, book in enumerate(books_list):
+        print(f'\nBook №{index + 1}\n{book}')
     
 
 
@@ -112,26 +109,32 @@ def main():
                     print(f'\n{book}')
         
         elif user_selection == '4':
-            show_time(library)
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                show_time(library)
                 
-            try:
-                users_num = int(input("\nВведите номер книги, которую хотите отметить как прочитанную: "))
-            except ValueError:
-                print("\nПожалуйста введите число")
-                continue
+                try:
+                    users_num = int(input("\nВведите номер книги, которую хотите отметить как прочитанную: "))
+                except ValueError:
+                    print("\nПожалуйста введите число")
+                    continue
                     
-            mark_read_book(library, library.show_list(), users_num)
+                mark_read_book(library, library.show_list(), users_num)
         
         elif user_selection == "5":
-            show_time(library)
+            if not library.books:
+                print("\nВ библиотеке пока нет книг")
+            else:
+                show_time(library)
                             
-            try:
-                users_num = int(input("\nВведите номер книги, которую хотите удалить: "))
-            except ValueError:
-                print("\nПожалуйста введите число")
-                continue
+                try:
+                    users_num = int(input("\nВведите номер книги, которую хотите удалить: "))
+                except ValueError:
+                    print("\nПожалуйста введите число")
+                    continue
                 
-            delete_book(library, library.show_list(), users_num)       
+                delete_book(library, library.show_list(), users_num)       
 
         elif user_selection == '0':
             break
