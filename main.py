@@ -57,13 +57,23 @@ def delete_book(library, books_list, users_num):
         print("\nКнига успешно удалена!")
     else:
         print("\nВведено не корректное число")
+
         
-def show_time(library):
+def select_book(library, phrase):
     books_list = library.show_list()
-                    
-    for index, book in enumerate(books_list):
-        print(f'\nBook №{index + 1}\n{book}')
+    if not library.books:
+        return "Книг нет"  
     
+    else:           
+        for index, book in enumerate(books_list):
+            print(f'\nBook №{index + 1}\n{book}')
+    
+        try:
+            users_num = int(input(phrase))
+            return users_num
+        except ValueError:
+            print("Введено не корректное значение")
+            return None
 
 
 def main_menu():
@@ -109,32 +119,12 @@ def main():
                     print(f'\n{book}')
         
         elif user_selection == '4':
-            if not library.books:
-                print("\nВ библиотеке пока нет книг")
-            else:
-                show_time(library)
-                
-                try:
-                    users_num = int(input("\nВведите номер книги, которую хотите отметить как прочитанную: "))
-                except ValueError:
-                    print("\nПожалуйста введите число")
-                    continue
-                    
-                mark_read_book(library, library.show_list(), users_num)
+            
+            mark_read_book(library, library.show_list())
         
         elif user_selection == "5":
-            if not library.books:
-                print("\nВ библиотеке пока нет книг")
-            else:
-                show_time(library)
-                            
-                try:
-                    users_num = int(input("\nВведите номер книги, которую хотите удалить: "))
-                except ValueError:
-                    print("\nПожалуйста введите число")
-                    continue
-                
-                delete_book(library, library.show_list(), users_num)       
+            
+            delete_book(library, library.show_list())       
 
         elif user_selection == '0':
             break
