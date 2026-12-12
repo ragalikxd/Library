@@ -62,7 +62,8 @@ def delete_book(library, books_list, users_num):
 def select_book(library, phrase):
     books_list = library.show_list()
     if not library.books:
-        return "Книг нет"  
+        print("В библиотеке пока нет книг")
+        return None 
     
     else:           
         for index, book in enumerate(books_list):
