@@ -127,11 +127,11 @@ def main():
                 mark_read_book(library, selected_book)
         
         elif user_selection == "5":
-            selected_book = selected_book(library, "\nВыберете книгу которую хотите удалить")
+            selected_book = select_book(library, "\nВыберете книгу которую хотите удалить")
             if selected_book is None:
                 continue
             else:
-                delete_book(library, book)       
+                delete_book(library, selected_book)       
 
         elif user_selection == '0':
             break
