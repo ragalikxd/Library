@@ -38,31 +38,26 @@ def create_a_book(library):
     save(library)
     
 
-def mark_read_book(library, books_list, users_num):
-    if 1 <= users_num <= len(books_list):
-        if books_list[users_num - 1].read_yet:
-            print("\nКнига уже отмечена как прочитанная")
-        else:
-            library.mark_read(books_list[users_num - 1])
-            save(library)
-            print("\nКнига успешно отмечана как прочитанная!")
+def mark_read_book(library, book):
+    if book.read_yet:
+        print("\nКнига уже отмечена как прочитанная")
     else:
-        print("\nВведено не корректное число")
+        library.mark_read(book)
+        save(library)
+        print("\nКнига успешно отмечана как прочитанная!")
         
 
-def delete_book(library, books_list, users_num):
-    if 1 <= users_num <= len(books_list):
-        library.delete_book(books_list[users_num - 1])
-        save(library)
-        print("\nКнига успешно удалена!")
-    else:
-        print("\nВведено не корректное число")
+def delete_book(library, book):
+    library.delete_book(book)
+    save(library)
+    print("\nКнига успешно удалена!")
+
 
         
 def select_book(library, phrase):
     books_list = library.show_list()
     if not library.books:
-        print("В библиотеке пока нет книг")
+        print("\nВ библиотеке пока нет книг")
         return None 
     
     else:           
@@ -71,10 +66,15 @@ def select_book(library, phrase):
     
         try:
             users_num = int(input(phrase))
-            return users_num
         except ValueError:
-            print("Введено не корректное значение")
+            print("\nВведено не корректное значение")
             return None
+        
+        if 1 <= users_num <= len(books_list):
+            return books_list[users_num - 1]
+        else:
+            print("\nВведено не корректное число")
+        
 
 
 def main_menu():
@@ -120,12 +120,18 @@ def main():
                     print(f'\n{book}')
         
         elif user_selection == '4':
-            
-            mark_read_book(library, library.show_list())
+            selected_book = select_book(library, "\nВыберете книгу которую хотите отметить прочитанной")
+            if selected_book is None:
+                continue
+            else:
+                mark_read_book(library, selected_book)
         
         elif user_selection == "5":
-            
-            delete_book(library, library.show_list())       
+            selected_book = selected_book(library, "\nВыберете книгу которую хотите удалить")
+            if selected_book is None:
+                continue
+            else:
+                delete_book(library, book)       
 
         elif user_selection == '0':
             break
