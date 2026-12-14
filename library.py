@@ -1,5 +1,8 @@
 class Book:
     def __init__(self, name, author, year):
+        if year < 1 or year > 2026:
+            raise ValueError("\nВведен не корректный год")
+        
         self.name = name
         self.author = author
         self.year = year

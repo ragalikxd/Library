@@ -33,9 +33,14 @@ def create_a_book(library):
     name = input('Введите название книги: ')
     author = input('Введите автора книги: ')
     year = int(input('Введите год написания книги: '))
-    book = Book(name, author, year)
-    library.add_book(book)
-    save(library)
+    try:
+        book = Book(name, author, year)
+        library.add_book(book)
+        save(library)
+        print("Книга успешно добавлена!")
+    except ValueError as error:
+        print(error)
+
     
 
 def mark_read_book(library, book):
@@ -131,7 +136,7 @@ def main():
             if selected_book is None:
                 continue
             else:
-                delete_book(library, selected_book)       
+                delete_book(library, selected_book)      
 
         elif user_selection == '0':
             break
