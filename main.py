@@ -30,23 +30,19 @@ def load_data():
 
 
 def create_a_book(library):
-  
     try:
         name = input('Введите название книги: ')
         author = input('Введите автора книги: ')
         year = int(input('Введите год написания книги: '))
-
         try:
             book = Book(name, author, year)
             library.add_book(book)
             save(library)
-            print("Книга успешно добавлена!")
+            print("\nКнига успешно добавлена!")
         except ValueError as error:
                 print(error)
     except ValueError:
-        print("Введите число")
-
-
+        print("\nВведен не корректный формат данных")
     
 
 def mark_read_book(library, book):
