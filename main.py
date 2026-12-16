@@ -30,10 +30,10 @@ def load_data():
 
 
 def create_a_book(library):
-    name = input('Введите название книги: ')
-    author = input('Введите автора книги: ')
-    year = int(input('Введите год написания книги: '))
     try:
+        name = input('Введите название книги: ')
+        author = input('Введите автора книги: ')
+        year = int(input('Введите год написания книги: '))
         book = Book(name, author, year)
         library.add_book(book)
         save(library)
