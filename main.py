@@ -34,15 +34,20 @@ def create_a_book(library):
         name = input('Введите название книги: ')
         author = input('Введите автора книги: ')
         year = int(input('Введите год написания книги: '))
-        try:
-            book = Book(name, author, year)
-            library.add_book(book)
-            save(library)
-            print("\nКнига успешно добавлена!")
-        except ValueError as error:
-                print(error)
     except ValueError:
         print("\nВведен не корректный формат данных")
+        return
+    
+    try:
+        book = Book(name, author, year)
+    except ValueError as error:
+        print(error)
+        return
+
+    library.add_book(book)
+    save(library)
+    print("\nКнига успешно добавлена!")
+    
     
 
 def mark_read_book(library, book):
