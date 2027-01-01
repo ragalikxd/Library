@@ -3,7 +3,11 @@ from datetime import datetime
 
 class Book:
     def __init__(self, name, author, year):
-        if year < 1 or year > datetime.now().year:
+        if not isinstance(name, str):
+            raise ValueError("\nВведено не корректное название книги")
+        elif not isinstance(author, str):
+            raise ValueError("\nВведен не корреткный автор книги")
+        elif year < 1 or year > datetime.now().year:
             raise ValueError("\nВведен не корректный год")
         
         self.name = name
