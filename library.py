@@ -1,6 +1,9 @@
+from datetime import datetime
+
+
 class Book:
     def __init__(self, name, author, year):
-        if year < 1 or year > 2026:
+        if year < 1 or year > datetime.now().year:
             raise ValueError("\nВведен не корректный год")
         
         self.name = name

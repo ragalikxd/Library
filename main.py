@@ -31,8 +31,8 @@ def load_data():
 
 def create_a_book(library):
     try:
-        name = input('Введите название книги: ')
-        author = input('Введите автора книги: ')
+        name = input('Введите название книги: ').strip()
+        author = input('Введите автора книги: ').strip()
         year = int(input('Введите год написания книги: '))
     except ValueError:
         print("\nВведен не корректный формат данных")
